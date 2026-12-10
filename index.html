@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-slate-900 text-white p-5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-cyan-400">
+                ResumeAI
+            </h1>
+
+            <div class="space-x-6 hidden md:block">
+                <a href="#home" class="hover:text-cyan-400">Home</a>
+                <a href="#features" class="hover:text-cyan-400">Features</a>
+                <a href="#screening" class="hover:text-cyan-400">Screening</a>
+                <a href="#about" class="hover:text-cyan-400">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-slate-900 text-white py-20 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                AI Resume Screening System
+            </h2>
+
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
+                An intelligent recruitment project concept designed to
+                organise resumes, identify relevant skills and compare
+                candidate profiles with job requirements.
+            </p>
+
+            <a href="#screening"
+               class="bg-cyan-500 text-slate-950 px-8 py-3 rounded-lg font-semibold hover:bg-cyan-400">
+                Explore Demo
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <h2 class="text-3xl font-bold text-center mb-10">
+                Main Features
+            </h2>
+
+            <div class="grid md:grid-cols-4 gap-6">
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <div class="text-4xl mb-4">📄</div>
+                    <h3 class="text-xl font-bold mb-2">Resume Upload</h3>
+                    <p class="text-gray-600">
+                        Select a candidate resume for the screening workflow.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold mb-2">Skill Matching</h3>
+                    <p class="text-gray-600">
+                        Compare candidate skills with job requirements.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Candidate Analysis</h3>
+                    <p class="text-gray-600">
+                        Display candidate information in a clear format.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <div class="text-4xl mb-4">💼</div>
+                    <h3 class="text-xl font-bold mb-2">Job Matching</h3>
+                    <p class="text-gray-600">
+                        Review candidate profiles against job descriptions.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Screening -->
+    <section id="screening" class="bg-white py-16 px-6">
+        <div class="max-w-3xl mx-auto">
+
+            <h2 class="text-3xl font-bold text-center mb-4">
+                Resume Screening Demo
+            </h2>
+
+            <p class="text-center text-gray-500 mb-8">
+                Enter sample information to explore the interface.
+            </p>
+
+            <div class="bg-slate-100 p-8 rounded-xl shadow">
+
+                <label class="block font-semibold mb-2">
+                    Upload Resume
+                </label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    accept=".pdf,.doc,.docx"
+                    class="w-full border bg-white p-3 rounded-lg mb-6"
+                >
+
+                <label class="block font-semibold mb-2">
+                    Job Description
+                </label>
+
+                <textarea
+                    id="job"
+                    rows="5"
+                    placeholder="Enter job requirements..."
+                    class="w-full border p-3 rounded-lg mb-6"
+                ></textarea>
+
+                <button
+                    onclick="showDemo()"
+                    class="w-full bg-slate-900 text-white py-3 rounded-lg hover:bg-cyan-600">
+                    Submit for Demo
+                </button>
+
+                <p id="result" class="hidden mt-5 p-4 rounded-lg bg-cyan-100 text-slate-800"></p>
+
+                <p class="text-xs text-gray-500 mt-4">
+                    This is a front-end demonstration. It does not upload,
+                    read or analyse resumes using an AI model.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Candidate Dashboard -->
+    <section class="py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <h2 class="text-3xl font-bold text-center mb-10">
+                Sample Candidate Overview
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="font-bold text-xl mb-3">Candidate A</h3>
+                    <p class="text-gray-600 mb-3">
+                        Skills: Python, SQL, Data Analysis
+                    </p>
+
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-cyan-500 h-3 rounded-full"
+                             style="width:88%"></div>
+                    </div>
+
+                    <p class="mt-3 font-semibold text-cyan-700">
+                        88% Sample Match
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="font-bold text-xl mb-3">Candidate B</h3>
+                    <p class="text-gray-600 mb-3">
+                        Skills: Java, Testing, Teamwork
+                    </p>
+
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-cyan-500 h-3 rounded-full"
+                             style="width:74%"></div>
+                    </div>
+
+                    <p class="mt-3 font-semibold text-cyan-700">
+                        74% Sample Match
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="text-center text-xs text-gray-500 mt-5">
+                Sample percentages are illustrative placeholders, not real AI-generated results.
+            </p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="bg-slate-900 text-white py-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+
+            <h2 class="text-3xl font-bold mb-6">
+                About the Project
+            </h2>
+
+            <p class="text-gray-300 leading-8">
+                The AI Resume Screening System is a Computer Science
+                project concept that explores how artificial intelligence
+                could support recruitment. The proposed system focuses on
+                resume review, skill identification and matching candidates
+                with job requirements.
+            </p>
+
+            <p class="text-gray-400 mt-5 text-sm">
+                Front-end prototype developed using HTML and Tailwind CSS.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 text-center p-5">
+        <p>AI Resume Screening System | Student Portfolio Project</p>
+    </footer>
+
+    <script>
+        function showDemo() {
+            const resume = document.getElementById("resume").files[0];
+            const job = document.getElementById("job").value.trim();
+            const result = document.getElementById("result");
+
+            result.classList.remove("hidden");
+
+            if (!resume || !job) {
+                result.textContent =
+                    "Please select a resume file and enter a job description.";
+            } else {
+                result.textContent =
+                    "Demo completed. You selected " + resume.name +
+                    ". This prototype does not read the file or calculate an AI match score.";
+            }
+        }
+    </script>
+
+</body>
+</html>
